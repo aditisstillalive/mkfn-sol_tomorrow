@@ -11,12 +11,15 @@
 //     relief to $70.68 on Dec 4, then a lower high and a slide through $62.61 to $61.09 at fetch time.
 //   /derivatives (SOL perps on Binance, OKX, Bybit, Gate and others, ~$2.0B open interest): funding still
 //     about +0.01% per 8h, i.e. longs have not been flushed despite the 12% drop.
+//   Re-checked 2026-12-04T21:50:33Z (CoinGecko /simple/price, /derivatives): SOL $61.11, BTC $48,104;
+//     funding +0.01% on Binance and OKX, +0.006% on Bybit.
 // Thesis: the broken $62.6 low is now resistance and positioning has not reset, so sellers press toward ~$58.
+// Pass 2: the funding figure is stated, so the positioning driver is one a reader can check.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const CALL =
-  "SOL closes Dec 6 (UTC) at $58.50: BTC's slide to $48k dragged SOL through its $62.6 Dec 3 low while perp funding stays positive, so longs still need flushing and $62.6 now caps bounces. Invalidated by a daily close above $66.";
+  "SOL closes Dec 6 (UTC) at $58.50: BTC's slide to $48k pushed SOL through its $62.6 Dec 3 low, yet perp funding is still +0.01%, so longs haven't flushed and $62.6 now caps bounces. Invalidated by a daily close above $66.";
 
 const MAX_CHARS = 300;
 
