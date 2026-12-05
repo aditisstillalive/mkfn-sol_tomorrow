@@ -15,11 +15,18 @@
 //     funding +0.01% on Binance and OKX, +0.006% on Bybit.
 // Thesis: the broken $62.6 low is now resistance and positioning has not reset, so sellers press toward ~$58.
 // Pass 2: the funding figure is stated, so the positioning driver is one a reader can check.
+// Refresh 2026-12-05T02:25:04Z (CoinGecko /simple/price, /derivatives, /coins/solana/ohlc?days=1, 30m candles):
+//   SOL $55.99 (24h -18.3%), BTC $44,261 (24h -15.1%). The 23:00 UTC Dec 4 candle wicked to $53.49 and
+//   bounced to $58.09; SOL drifts near $55-56 since. Funding flipped negative: Binance -0.0013%,
+//   OKX -0.0073%, Gate -0.0079% per 8h. The old "longs unflushed" thesis no longer holds.
+// Thesis now: the wick to $53.5 was the long flush; with shorts paying funding into the broken $62.6
+//   level, a short-covering bounce is likelier than a new low, and $62.6 caps it. The invalidation sits
+//   below the target ($53.5 flush low) and the cap above it, so the call is internally consistent.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const CALL =
-  "SOL closes Dec 6 (UTC) at $58.50: BTC's slide to $48k pushed SOL through its $62.6 Dec 3 low, yet perp funding is still +0.01%, so longs haven't flushed and $62.6 now caps bounces. Invalidated by a daily close above $66.";
+  "SOL closes Dec 6 (UTC) at $58.50: the wick to $53.5 flushed longs and perp funding has flipped negative (-0.007% on OKX), so crowded shorts fuel a relief bounce that the broken $62.6 Dec 3 low caps. Invalidated by a 4h close below $53.5.";
 
 const MAX_CHARS = 300;
 
